@@ -1,16 +1,22 @@
 {
   "name": "Fanze Meng",
   "github": "https://github.com/DMPoolM",
+  "repo": "https://github.com/DMPoolM/dmpoolm.github.io",
   "linkedin": "https://www.linkedin.com/in/fanze-meng-b3b240206/",
   "email": "meng.f.0621@m.isct.ac.jp",
   "url": "https://dmpoolm.github.io",
   "updated": "November 2026",
   "intro": "I’m an MSc student in computational materials at Institute of Science Tokyo’s Tateyama–Ando Lab. With a background in materials science and engineering mathematics, I work across atomistic modelling, machine learning, and software for engineering research.",
+  "cv_summary": "MSc student in computational materials at Institute of Science Tokyo (Tateyama–Ando Lab), developing an E(3)-equivariant flow-matching model that reconstructs periodic 3D atomic structures from pair distribution functions using machine-learned interatomic potentials (MLIPs). Trained in materials science (BEng, QMUL) and engineering mathematics (MSc, Chalmers), with applied ML experience across FAIR-Chem catalyst screening, stress–strain prediction, internal materials software, and an LLM code agent.",
   "interests": ["Hiking", "Cycling", "Driving"],
   "research": {
-    "summary": "I’m developing physics-aware generative models that reconstruct periodic 3D atomic structures from pair distribution functions, with solid electrolytes for batteries as the target application.",
-    "implemented": ["A structure-to-distribution data pipeline, with grouped dataset splits and data-quality diagnostics.", "Conditional flow-matching training and sampling, together with a diffusion baseline implementation.", "Structural evaluation and short relaxation with a machine-learned interatomic potential."],
-    "focus": "Current focus: improving the data coverage and local bonding of generated structures, and comparing them with simpler baselines. Molecular-dynamics transport validation is a later step."
+    "summary": "I’m developing a physics-aware, E(3)-equivariant conditional flow-matching model that reconstructs periodic 3D atomic structures from total and partial pair distribution functions, with solid electrolytes for batteries as the target application.",
+    "implemented": [
+      "A structure-to-distribution data pipeline with grouped dataset splits and data-quality diagnostics.",
+      "Conditional flow-matching training and sampling with physical constraints (minimum-distance priors and differentiable PDF losses), alongside a diffusion baseline.",
+      "Structural evaluation and short relaxation using machine-learned interatomic potential (MLIP) energies and forces."
+    ],
+    "focus": "Current focus: improving data coverage and local bonding in generated structures, and benchmarking against simpler baselines. MLIP-driven molecular dynamics for transport validation is a later step."
   },
   "projects": [
     {
@@ -21,13 +27,17 @@
       "category": "Research software",
       "context": "Volvo Cars · Materials & AI internship",
       "date": "Feb 2025 – Jan 2026",
-      "summary": "An interactive materials-search application that connects a target property profile with similar polymer grades.",
+      "summary": "An interactive materials-search application connecting target property profiles with 3,665 polymer grades and CAE stress–strain curves.",
       "tags": ["Python", "Streamlit", "scikit-learn", "Docker"],
-      "result": "Deployed on Volvo’s internal ML platform for user testing and feedback.",
-      "problem": "Materials selection involves comparing property profiles across many candidate grades. The goal was to give engineers an interactive way to explore materials data and find similar candidates.",
-      "contribution": "I designed and developed Material Centre, built its similarity-search workflow, and containerised the application for deployment on Volvo’s internal ML platform.",
-      "methods": ["Built an interactive interface with Streamlit and Plotly for exploring property data.", "Used principal component analysis and distance metrics to rank similar materials against a target property profile.", "Returned the five closest grades and supported comparison of available materials properties and stress–strain curves."],
-      "outcome": "The application was deployed for internal user testing and feedback. This case study describes the workflow at a high level; the internal application, source code, and industrial datasets are not hosted here.",
+      "result": "Deployed on Volvo’s internal ML platform and tested by ~100 engineers across 10 teams.",
+      "problem": "Materials selection often required comparing candidate grades manually across spreadsheets and separate databases. The goal was to bring supplier property data and CAE curves into one interactive workflow.",
+      "contribution": "I owned Material Centre from requirements gathering to internal rollout—interviewing materials and simulation engineers, building the similarity-search workflow, and containerising the app with Docker for deployment on Volvo’s internal ML platform.",
+      "methods": [
+        "Combined a global supplier database (3,665 polymer grades across 18 suppliers) with 75 CAE materials containing stress–strain curves in an interactive Streamlit and Plotly interface.",
+        "Used principal component analysis (PCA) and distance metrics in scikit-learn to rank similar grades against a target property profile.",
+        "Returned the five closest grades with side-by-side property tables and stress–strain curve comparisons."
+      ],
+      "outcome": "Iterating with engineers during demos showed that fast side-by-side comparison of stress–strain curves mattered far more than complex exploratory controls, shaping the tool around a cleaner search-and-compare workflow. This case study describes the approach at a high level; internal code and industrial datasets are not hosted here.",
       "figure_caption": "Conceptual search workflow. This is an original schematic, not a screenshot of the internal application."
     },
     {
@@ -38,13 +48,17 @@
       "category": "Materials machine learning",
       "context": "Volvo Cars · Materials & AI internship",
       "date": "Feb 2025 – Jan 2026",
-      "summary": "CNN–Transformer models for stress–strain prediction, with uncertainty estimates and a physics-informed variant.",
+      "summary": "CNN–Transformer models predicting tensile stress–strain curves from microstructure images, with uncertainty estimates and a physics-informed variant.",
       "tags": ["PyTorch", "CNNs", "Transformers", "Uncertainty"],
-      "result": "Validation R² = 0.89 on a dataset built from 90 representative volume elements.",
-      "problem": "Microstructure contains information about a material’s mechanical response. This project explored learning a mapping from microstructure images to tensile stress–strain curves, together with an estimate of predictive uncertainty.",
-      "contribution": "I designed and developed the prediction models, implemented Monte Carlo dropout for uncertainty estimation, and added a physics-informed model variant.",
-      "methods": ["Combined a ResNet-101 backbone, spatial attention, and a Transformer encoder in PyTorch.", "Estimated uncertainty with Monte Carlo dropout.", "Added elastic-modulus, smoothness, and boundary-condition losses in a physics-informed variant."],
-      "outcome": "The model achieved a validation R² of 0.89 on the project dataset. Monte Carlo dropout added uncertainty estimates, while the physics-informed variant incorporated elastic-modulus, smoothness, and boundary-condition losses. The reported score refers to the validation split.",
+      "result": "Validation R² = 0.89 on 90 representative volume elements, with predictive uncertainty estimates.",
+      "problem": "Microstructure governs a material’s mechanical response, yet finite-element simulations are costly to run for every variant. This project explored mapping microstructure images directly to tensile stress–strain curves while quantifying predictive uncertainty.",
+      "contribution": "I designed and trained the PyTorch prediction models, implemented Monte Carlo dropout for uncertainty estimation, added a physics-informed variant, and also explored a TensorFlow conditional GAN for 2D FEM stress-field prediction on Azure.",
+      "methods": [
+        "Combined a ResNet-101 backbone, spatial attention, and a Transformer encoder in PyTorch to predict full tensile curves from 90 RVE microstructures.",
+        "Estimated predictive uncertainty with Monte Carlo dropout to flag low-confidence regions under limited training data.",
+        "Added a physics-informed variant incorporating elastic-modulus, curve-smoothness, and boundary-condition losses."
+      ],
+      "outcome": "With only 90 RVEs, pairing explicit physical regularisation with uncertainty quantification proved essential for guarding against unphysical or overconfident extrapolations. The reported R² = 0.89 reflects validation-split performance; industrial datasets and weights remain internal.",
       "figure_caption": "Conceptual model pipeline. The curve is illustrative and does not represent measured data or a model prediction."
     },
     {
@@ -55,13 +69,17 @@
       "category": "Scientific data analysis",
       "context": "Tohoku University · COLABS research exchange",
       "date": "Sep 2024 – Feb 2025",
-      "summary": "Clustering crystal-structure candidates to reduce the number requiring manual verification.",
+      "summary": "Clustering crystal-structure candidates to reduce manual verification across experimental 3D electron diffraction datasets.",
       "tags": ["Graph similarity", "RDKit", "Clustering", "3D ED"],
-      "result": "97.2% average reduction in candidates requiring manual verification across seven datasets.",
-      "problem": "Structure solutions from 3D electron diffraction can produce many related candidates. Inspecting each candidate separately creates substantial manual work.",
-      "contribution": "I built a graph-similarity clustering pipeline for structure candidates and evaluated it across seven experimental datasets containing 2,127 structures.",
-      "methods": ["Represented candidate structures as graphs and compared structural similarity.", "Grouped related candidates to reduce the number requiring manual verification.", "Also compared Morgan-fingerprint classifiers, including SVM and XGBoost, with a best cross-validated accuracy of 88.7%."],
-      "outcome": "Across seven experimental datasets, the workflow reduced the number of candidates requiring manual verification by 97.2% on average. Grouping similar candidates produced a smaller review set; the percentage describes workload reduction. A separate fingerprint-classification comparison reached 88.7% cross-validated accuracy.",
+      "result": "97.2% average reduction in candidates requiring manual verification across 7 datasets (2,127 structures).",
+      "problem": "Structure solutions from 3D electron diffraction can produce many related candidates. Inspecting each candidate separately creates substantial manual work before refinement.",
+      "contribution": "I built a graph-similarity clustering pipeline for structure candidates and evaluated it across seven experimental datasets containing 2,127 structures, alongside a separate fingerprint-based classification comparison.",
+      "methods": [
+        "Represented candidate structures as molecular/crystal graphs in RDKit and measured pairwise structural similarity.",
+        "Grouped structurally equivalent candidates into clusters so crystallographers only inspect compact representative sets.",
+        "Benchmarked Morgan-fingerprint classifiers (SVM and XGBoost), achieving 88.7% best cross-validated accuracy."
+      ],
+      "outcome": "Grouping structurally equivalent solutions turned a repetitive manual review bottleneck into a compact pre-screening step, demonstrating how lightweight graph representations can accelerate experimental crystallography prior to heavier refinement. The 97.2% figure measures manual-verification workload reduction rather than classification accuracy.",
       "figure_caption": "Conceptual grouping of related structure candidates. Point counts and positions are schematic, not experimental results."
     },
     {
@@ -72,16 +90,48 @@
       "category": "Generative AI · MSc thesis",
       "context": "Chalmers University of Technology × Volvo Cars",
       "date": "Oct 2025 – Jun 2026",
-      "summary": "A proof-of-concept agent for ABB RAPID code generation, grounded in manuals through retrieval-augmented generation.",
+      "summary": "A proof-of-concept agent for ABB RAPID code generation, grounded in technical manuals via RAG and paired with an HPC validation framework.",
       "tags": ["LLM agents", "RAG", "ABB RAPID", "HPC"],
-      "result": "A working proof of concept linking manual retrieval, RAPID code generation, and an HPC-based validation framework.",
-      "problem": "Generating robot code requires more than translating an instruction into text: the output must follow a specialised language and be evaluated against the intended manufacturing task.",
-      "contribution": "I co-developed a proof-of-concept LLM agent using the OpenAI GPT API and retrieval over parsed ABB manuals. I implemented an HPC-based framework to validate generated code at scale.",
-      "methods": ["Grounded code generation with retrieval-augmented generation over technical manuals.", "Targeted ABB RAPID programs for flexible-manufacturing tasks.", "Analysed system performance and scalability with a benchmark of approximately 50 tasks."],
-      "outcome": "The prototype connected document-grounded generation with a repeatable code-validation workflow. Approximately 50 manufacturing tasks provided a common benchmark for analysing system performance and scalability.",
-      "deliverables": ["Retrieval over parsed ABB manuals to provide technical context for code generation.", "A proof-of-concept agent generating ABB RAPID programs from manufacturing tasks.", "An HPC-based code-validation framework and a benchmark of approximately 50 tasks."],
+      "result": "Working proof of concept linking manual retrieval, RAPID generation, and HPC validation across ~50 tasks.",
+      "problem": "Generating industrial robot code requires more than translating instructions into text: output must conform to a specialised language and be checked systematically for safety and availability against the target manufacturing task.",
+      "contribution": "I co-developed a proof-of-concept LLM agent using the OpenAI GPT API with retrieval over parsed ABB manuals, and implemented an HPC-based validation framework to test generated code at scale.",
+      "methods": [
+        "Parsed ABB technical manuals into a retrieval-augmented generation (RAG) workflow to ground syntax and API usage.",
+        "Built a proof-of-concept agent generating ABB RAPID programs for flexible-manufacturing tasks.",
+        "Implemented an HPC-based code-validation framework and benchmarked performance and scalability across approximately 50 manufacturing tasks."
+      ],
+      "outcome": "Connecting document-grounded generation with repeatable validation showed that automated verification and safety checking—not prompting alone—are the decisive requirements for applying LLMs to industrial automation. The 50-task benchmark provided a consistent testbed for analysing scalability.",
       "figure_caption": "Conceptual generation and validation workflow. This is a high-level schematic of the thesis project."
     }
+  ],
+  "background": [
+    {
+      "title": "GNN catalyst screening",
+      "description": "Set up Meta’s FAIR-Chem (Open Catalyst) GNN workflow on a GPU cluster and replicated a published NRR vs. HER catalyst-screening study: generated adsorbate–slab configurations, ran ML relaxations with pretrained models, and benchmarked adsorption energies against literature values.",
+      "meta": "Tohoku University · COLABS exchange, Sep 2024 – Feb 2025"
+    },
+    {
+      "title": "Energy & manufacturing",
+      "description": "At EDF’s China R&D Center, contributed to a technology roadmap for additive manufacturing in power-plant repair (~10 real cases) and researched high-performance computing requirements for new-materials R&D, flexible manufacturing, and safety.",
+      "meta": "EDF China R&D Center · Jun–Sep 2024"
+    },
+    {
+      "title": "Materials in the lab",
+      "description": "Langmuir–Blodgett thin-film fabrication for flexible displays, plus integrated electrode–separator fabrication and characterisation (XRD, IR, SEM, electrochemical testing) for aqueous flexible zinc-ion batteries.",
+      "meta": "Undergraduate laboratory research · QMUL"
+    },
+    {
+      "title": "Scientific computing",
+      "description": "Course projects in parallel C and GPU computing (OpenMP, C11 threads, OpenCL; 5× speed-up on 2D heat diffusion), statistical learning on high-dimensional data, image analysis, and linear control systems.",
+      "meta": "Engineering mathematics · Chalmers"
+    }
+  ],
+  "skills": [
+    {"label": "Programming", "value": "Python (primary), C (OpenMP, OpenCL), MATLAB/Simulink, Julia, SQL"},
+    {"label": "Machine learning & generative AI", "value": "PyTorch, TensorFlow, scikit-learn, XGBoost, pandas; E(3)-equivariant GNNs, flow matching, diffusion models, CNNs, Transformers, GANs, PINNs; uncertainty estimation (MC dropout); LLM agents, RAG"},
+    {"label": "Atomistic & materials", "value": "ASE, FAIR-Chem (Open Catalyst), RDKit; MLIP structure relaxation, pair distribution functions; XRD, IR, SEM, electrodeposition, electrochemical testing"},
+    {"label": "Tools & cloud", "value": "Linux (CentOS, Ubuntu), Git, Docker, Azure, Kubeflow, Streamlit, Plotly, Power BI"},
+    {"label": "Languages", "value": "Chinese (native), English (fluent; IELTS 7.5), Japanese (actively studying)"}
   ],
   "education": [
     {"school": "Institute of Science Tokyo", "degree": "MSc · Chemical Science / Computational Materials", "date": "Oct 2026 – present", "detail": "Tateyama–Ando Lab · Tokyo, Japan"},

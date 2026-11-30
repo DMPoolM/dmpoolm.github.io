@@ -12,7 +12,7 @@ paper, ink, green, muted = '#fafaf7', '#20352c', '#215f48', '#526458'
 im = Image.new('RGB', (1200, 630), paper)
 d = ImageDraw.Draw(im)
 d.line((64, 42, 1136, 42), fill='#cbd8c5', width=2)
-d.text((70, 78), 'RESEARCH  /  ENGINEERING  /  PERSONAL', font=font('Arial.ttf', 17), fill=green)
+d.text((70, 78), 'MATERIALS  ·  MATHEMATICS  ·  COMPUTING', font=font('Arial.ttf', 17), fill=green)
 d.text((67, 135), 'Fanze Meng.', font=font('Georgia.ttf', 79), fill=ink)
 d.text((70, 258), 'Materials, mathematics', font=font('Georgia.ttf', 39), fill=green)
 d.text((70, 312), '& computing.', font=font('Georgia Italic.ttf', 39), fill=green)
