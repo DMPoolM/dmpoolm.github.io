@@ -339,3 +339,20 @@ nav a[aria-current] { color: var(--green); text-decoration: underline; text-unde
   html { scroll-behavior: auto; }
   *, *:before, *:after { transition: none !important; animation: none !important; }
 }
+
+.card-metric { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; color: var(--green); font-size: 15px; margin-top: 10px; }
+.card-metric strong { font: 32px/1.2 var(--serif); letter-spacing: -.035em; }
+.evidence { padding: clamp(14px, 3vw, 26px); margin: 18px 0; background: var(--light); }
+.evidence figcaption { margin-top: 16px; font-size: 13px; color: var(--muted); }
+.case-copy .counts { padding: 0; }
+.counts li { display: grid; grid-template-columns: 7.5em 1fr 2em; align-items: center; gap: 8px; font-size: 14px; }
+.counts b { text-align: right; font-variant-numeric: tabular-nums; }
+.track { background: #dce5d8; }
+.track i { display: block; height: 10px; background: var(--green); }
+.stages dt { font: 21px var(--serif); color: var(--green); }
+.stages dd { margin: 6px 0 0; color: var(--muted); }
+.stages dd + dt { border-top: 1px solid #c7d6c5; margin-top: 16px; padding-top: 16px; }
+#grade-demo input { width: 100%; accent-color: var(--green); height: 32px; margin: 6px 0; }
+#grade-demo b { float: right; color: var(--green); }
+.rankings { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-variant-numeric: tabular-nums; }
+.rankings ol { padding-left: 20px; list-style: decimal; margin-top: 10px; }

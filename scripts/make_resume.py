@@ -112,8 +112,8 @@ ss = projects['stress-strain-prediction']
 edf = background['Energy & manufacturing']
 section('Engineering experience')
 row('Volvo Cars | Materials &amp; AI internship', escape(mc['date']))
-bullet(clean('Owned “Material Centre” (Streamlit, Plotly, Docker), combining 3,665 polymer grades (18 suppliers) and 75 CAE stress–strain datasets with PCA similarity search (top-5 closest grades); deployed on Volvo\u2019s internal ML platform for user testing by ~100 engineers across 10 teams.'))
-bullet(clean(ss['methods'][0] + ' Reached validation R² = 0.89 with Monte Carlo dropout uncertainty estimates and a physics-informed variant (modulus, smoothness, and boundary-condition losses).'))
+bullet(clean('Owned “Material Centre” (Streamlit, Plotly, Docker), combining 3,665 polymer grades (18 suppliers) and 75 CAE stress–strain datasets with PCA similarity search (top-5 closest grades); deployed on Volvo\u2019s internal ML platform for user testing.'))
+bullet(clean(ss['methods'][0] + ' Predicted 200-point curves with 10 Monte Carlo dropout passes and developed a physics-informed variant with modulus, smoothness, and boundary losses.'))
 bullet('Implemented a conditional GAN (TensorFlow) predicting 2D FEM stress fields from microstructure images, evaluated with SSIM and L2 error maps; used Azure for training and data management.')
 story.append(Spacer(1, 4))
 row('EDF, China R&amp;D Center | R&amp;D Assistant', 'Jun 2024 – Sep 2024')
