@@ -4,7 +4,7 @@
   "repo": "https://github.com/DMPoolM/dmpoolm.github.io",
   "linkedin": "https://www.linkedin.com/in/fanze-meng-b3b240206/",
   "email": "meng.f.0621@m.isct.ac.jp",
-  "url": "https://dmpoolm.github.io",
+  "url": "https://dmpoolm.web.app",
   "updated": "December 2026",
   "intro": "I build machine-learning models and scientific software for materials research. At Institute of Science Tokyo’s Tateyama–Ando Lab, I study how to reconstruct atomic structures from pair distances. At Volvo Cars, I built tools for materials selection and mechanical modelling.",
   "cv_summary": "MSc student in computational materials at Institute of Science Tokyo (Tateyama–Ando Lab), developing an E(3)-equivariant flow-matching model that reconstructs periodic 3D atomic structures from pair distribution functions using machine-learned interatomic potentials (MLIPs). Trained in materials science (BEng, QMUL) and engineering mathematics (MSc, Chalmers), with applied ML experience across FAIR-Chem catalyst screening, stress–strain prediction, internal materials software, and an LLM code agent.",

@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "dmpoolm",
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
