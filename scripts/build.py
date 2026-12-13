@@ -8,6 +8,8 @@ import math
 import random
 import shutil
 
+from diagrams import case_figure
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public'
 DATA = json.loads((ROOT / 'content.json').read_text())
@@ -24,6 +26,7 @@ EXT = ' target="_blank" rel="noopener noreferrer"'
 ASSET_VERSION = hashlib.sha256(
     b''.join((ROOT / 'assets' / name).read_bytes() for name in ['site.css', 'site.js', 'Fanze_Meng_Resume.pdf'])
 ).hexdigest()[:10]
+LATTICE_VERSION = hashlib.sha256((ROOT / 'assets' / 'lattice.js').read_bytes()).hexdigest()[:10]
 CV = f'assets/Fanze_Meng_Resume.pdf?v={ASSET_VERSION}'
 
 
@@ -32,6 +35,8 @@ def tags(items):
 
 
 def layout(title, description, body, path='', prefix='./', extra_head='', canonical_url=None):
+    # file:// previews show directories verbatim. Keep same-page anchors local.
+    home = '' if prefix == './' else prefix + 'index.html'
     canonical = canonical_url or (DATA['url'] + '/' + path)
     return f'''<!doctype html>
 <html lang="en">
@@ -65,13 +70,13 @@ def layout(title, description, body, path='', prefix='./', extra_head='', canoni
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="header wrap">
-  <a class="wordmark" href="{prefix}" aria-label="Fanze Meng, home"><span class="monogram" aria-hidden="true">fm<span>.</span></span><span>Fanze Meng</span></a>
+  <a class="wordmark" href="{home or '#top'}" aria-label="Fanze Meng, home"><span class="monogram" aria-hidden="true">fm<span>.</span></span><span>Fanze Meng</span></a>
   <nav aria-label="Main navigation">
-    <a href="{prefix}#research">Research</a><a href="{prefix}#work">Work</a><a href="{prefix}#about">About</a><a href="{prefix}#contact">Contact</a>
+    <a href="{home}#research">Research</a><a href="{home}#work">Work</a><a href="{home}#about">About</a><a href="{home}#contact">Contact</a>
   </nav>
 </header>
 {body}
-<footer class="footer wrap"><a href="{prefix}" class="footer-name">Fanze Meng<span>Materials · Mathematics · Computing</span></a><p>© 2026 Fanze Meng · Updated {esc(DATA['updated'])} · <a href="{DATA['repo']}"{EXT}>Source {ARROW_EXT}</a></p><a href="#top">Back to top ↑</a></footer>
+<footer class="footer wrap"><a href="{home or '#top'}" class="footer-name">Fanze Meng<span>Materials · Mathematics · Computing</span></a><p>© 2026 Fanze Meng · Updated {esc(DATA['updated'])} · <a href="{DATA['repo']}"{EXT}>Source {ARROW_EXT}</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>'''
 
 
@@ -223,11 +228,11 @@ def project_evidence(slug):
 cards = []
 for p in DATA['projects']:
     cards.append(f'''<article class="project-card">
-      <a class="project-image" href="./projects/{p['slug']}/" aria-label="Read case study: {esc(p['title'])}"><img src="./assets/{p['slug']}.svg" alt="Conceptual diagram of {esc(p['title'], quote=True)}" width="640" height="360"><span class="image-index">Case {p['number']}</span><span class="image-link" aria-hidden="true">→</span></a>
-      <p class="eyebrow project-category">{esc(p['category'])}</p><h3><a href="./projects/{p['slug']}/">{esc(p['title'])}</a></h3>
+      <a class="project-image" href="./projects/{p['slug']}/index.html" aria-label="Read case study: {esc(p['title'])}"><img src="./assets/{p['slug']}.svg" alt="Conceptual diagram of {esc(p['title'], quote=True)}" width="640" height="360"><span class="image-index">Case {p['number']}</span><span class="image-link" aria-hidden="true">→</span></a>
+      <p class="eyebrow project-category">{esc(p['category'])}</p><h3><a href="./projects/{p['slug']}/index.html">{esc(p['title'])}</a></h3>
       <p class="card-metric"><strong>{esc(p['metric'])}</strong> {esc(p['metric_label'])}</p>
       <p class="card-summary">{esc(p['summary'])}</p>
-      {tags(p['tags'][:3])}<a class="text-link" href="./projects/{p['slug']}/">Read case study {ARROW_INT}</a>
+      {tags(p['tags'][:3])}<a class="text-link" href="./projects/{p['slug']}/index.html">Read case study {ARROW_INT}</a>
     </article>''')
 
 wider_work = ''.join(
@@ -255,7 +260,24 @@ body = f'''
     <div class="actions"><a class="button" href="#research">Explore my research {ARROW_DOWN}</a><a class="button button-light" href="./{CV}" download="Fanze_Meng_CV.pdf">Download CV <span class="pdf-label">PDF ↓</span></a></div>
     <div class="hero-social"><a href="{DATA['github']}"{EXT}>GitHub {ARROW_EXT}</a><a href="{DATA['linkedin']}"{EXT}>LinkedIn {ARROW_EXT}</a><a href="mailto:{DATA['email']}">Email {ARROW_EXT}</a></div>
   </div>
-  <figure class="hero-figure"><img src="./assets/lattice.svg" alt="Abstract lattice of connected atoms, representing computational materials" width="560" height="520"><figcaption><span>From structure to understanding.</span><span>Illustrative lattice</span></figcaption></figure>
+  <figure class="hero-figure">
+    <div id="crystal" hidden>
+      <div class="crystal-heading">
+        <div aria-live="polite" aria-atomic="true"><strong></strong><p></p></div>
+        <button type="button" id="spin" aria-label="Pause rotation"></button>
+      </div>
+      <canvas width="560" height="420" tabindex="0" aria-label="3D crystal. Drag or use arrow keys to rotate. Hover or tap an atom to highlight visible neighbours. Press Home to reset."></canvas>
+      <div class="crystal-controls">
+        <div role="group" aria-label="Crystal structure">
+          <button type="button" data-model="fcc">FCC</button>
+          <button type="button" data-model="bcc">BCC</button>
+          <button type="button" data-model="diamond">Diamond</button>
+        </div>
+        <span>Drag to rotate</span>
+      </div>
+    </div>
+    <div id="static-lattice"><img src="./assets/lattice.svg" alt="Abstract lattice of connected atoms, representing computational materials" width="560" height="520"><p>From structure to understanding.</p></div>
+  </figure>
 </section>
 <div class="affiliations wrap"><p>Research &amp;<br>engineering experience</p><ul><li>Science Tokyo</li><li>Volvo Cars</li><li>Chalmers</li><li>Tohoku University</li></ul></div>
 
@@ -287,12 +309,13 @@ body = f'''
         'Fanze Meng — Materials, Mathematics & Computing',
         'Computational materials research at Institute of Science Tokyo, machine learning for atomic structures, and scientific software developed at Volvo Cars.',
         body,
+        extra_head=f'<script defer src="./assets/lattice.js?v={LATTICE_VERSION}"></script>\n  ',
     )
 )
 
 projects_root = OUT / 'projects'
 projects_root.mkdir(parents=True, exist_ok=True)
-projects_redirect = '''<main id="main" class="wrap error-page"><p class="eyebrow">Selected work</p><h1>Redirecting to selected work.</h1><p>All project case studies are listed on the main portfolio page.</p><a class="button" href="../#work">View selected work →</a></main>'''
+projects_redirect = '''<main id="main" class="wrap error-page"><p class="eyebrow">Selected work</p><h1>Redirecting to selected work.</h1><p>All project case studies are listed on the main portfolio page.</p><a class="button" href="../index.html#work">View selected work →</a></main>'''
 (projects_root / 'index.html').write_text(
     layout(
         'Selected work — Fanze Meng',
@@ -300,7 +323,7 @@ projects_redirect = '''<main id="main" class="wrap error-page"><p class="eyebrow
         projects_redirect,
         'projects/',
         '../',
-        extra_head='<meta name="robots" content="noindex">\n  <meta http-equiv="refresh" content="0; url=../#work">\n  ',
+        extra_head='<meta name="robots" content="noindex">\n  <meta http-equiv="refresh" content="0; url=../index.html#work">\n  ',
         canonical_url=f"{DATA['url']}/#work",
     )
 )
@@ -308,13 +331,13 @@ projects_redirect = '''<main id="main" class="wrap error-page"><p class="eyebrow
 for i, p in enumerate(DATA['projects']):
     next_p = DATA['projects'][(i + 1) % len(DATA['projects'])]
     methods = ''.join(f'<li>{esc(m)}</li>' for m in p['methods'])
-    detail = f'''<main id="main" class="case-main wrap"><a class="back-link" href="../../#work">← Selected work</a>
+    detail = f'''<main id="main" class="case-main wrap"><a class="back-link" href="../../index.html#work">← Selected work</a>
     <header class="case-header"><p class="eyebrow">Case study {p['number']} / {esc(p['category'])}</p><h1>{esc(p['title'])}</h1><p class="case-subtitle">{esc(p['subtitle'])}</p>
     <dl class="case-meta"><div><dt>Context</dt><dd>{esc(p['context'])}</dd></div><div><dt>Period</dt><dd>{esc(p['date'])}</dd></div></dl>{tags(p['tags'])}</header>
-    <figure class="case-figure"><img src="../../assets/{p['slug']}.svg" width="640" height="360" alt="Conceptual workflow diagram"><figcaption>{esc(p['figure_caption'])}</figcaption></figure>
+    {case_figure(p, OUT / 'assets')}
     <div class="case-grid"><aside class="case-highlight"><p class="eyebrow">Project outcome</p><p>{esc(p['result'])}</p></aside>
     <div class="case-copy"><section><h2>The problem</h2><p>{esc(p['problem'])}</p></section><section><h2>My contribution</h2><p>{esc(p['contribution'])}</p></section><section><h2>Methods &amp; implementation</h2><ul>{methods}</ul></section>{project_evidence(p['slug'])}<section><h2>Outcome</h2><p>{esc(p['outcome'])}</p></section></div></div>
-    <div class="case-next"><a href="../../#work">← All selected work</a><a href="../{next_p['slug']}/">Next: {esc(next_p['title'])} →</a></div></main>'''
+    <div class="case-next"><a href="../../index.html#work">← All selected work</a><a href="../{next_p['slug']}/index.html">Next: {esc(next_p['title'])} →</a></div></main>'''
     folder = projects_root / p['slug']
     folder.mkdir(parents=True, exist_ok=True)
     (folder / 'index.html').write_text(layout(p['title'] + ' — Fanze Meng', p['summary'], detail, f"projects/{p['slug']}/", '../../'))

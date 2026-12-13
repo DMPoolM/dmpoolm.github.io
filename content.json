@@ -47,7 +47,7 @@
         "Ranked each database separately by Euclidean distance and displayed its five closest matches, with stress–strain curves for the CAE matches."
       ],
       "outcome": "I deployed the Streamlit app on Volvo’s internal platform for user testing. The demo above uses fictional materials. The internal application and industrial datasets remain private.",
-      "figure_caption": "Conceptual search workflow. This is an original schematic, not a screenshot of the internal application."
+      "figure_caption": "Orange points mark the target. Catalogue sizes come from the project. The points and curves are illustrative."
     },
     {
       "slug": "stress-strain-prediction",
@@ -70,7 +70,7 @@
         "Added a physics-informed variant incorporating elastic-modulus, curve-smoothness, and boundary-condition losses."
       ],
       "outcome": "For two randomly sampled validation curves, the mean per-curve R² was 0.8871. The notebook computed the validation loss over the entire split, but sampled only two curves for this R² calculation. Performance across new material families remains an open question.",
-      "figure_caption": "Conceptual model pipeline. The curve is illustrative and does not represent measured data or a model prediction."
+      "figure_caption": "The model reuses image features across ten passes through the Transformer and regression head. The curve and shaded band are illustrative."
     },
     {
       "slug": "structure-screening",
@@ -93,7 +93,7 @@
         "Benchmarked Morgan-fingerprint classifiers (SVM and XGBoost), achieving 88.7% best cross-validated accuracy."
       ],
       "outcome": "The COLABS report records a 97.2% average reduction in candidates requiring manual review. Crystallographers still need to verify the shortlisted structures.",
-      "figure_caption": "Conceptual grouping of related structure candidates. Point counts and positions are schematic, not experimental results."
+      "figure_caption": "The matrix and clusters show the same nine synthetic examples. Orange points mark candidates for review."
     },
     {
       "slug": "robot-code-agent",
@@ -116,7 +116,7 @@
         "Implemented an HPC-based code-validation framework and benchmarked performance and scalability across approximately 50 manufacturing tasks."
       ],
       "outcome": "The prototype connected manual retrieval and code generation to a repeatable benchmark. The task count describes the scope of testing. It does not establish a success rate or certify the generated programs for use on physical robots.",
-      "figure_caption": "Conceptual generation and validation workflow. This is a high-level schematic of the thesis project."
+      "figure_caption": "Thesis workflow. The task count describes the scope of testing. It does not establish a success rate."
     }
   ],
   "screening": {

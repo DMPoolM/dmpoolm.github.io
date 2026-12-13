@@ -56,7 +56,30 @@ nav a[aria-current] { color: var(--green); text-decoration: underline; text-unde
 .hero-social a { display: inline-flex; align-items: center; min-height: 36px; gap: 5px; }
 .hero-figure { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
 .hero-figure img { width: 100%; object-fit: contain; }
-.hero-figure figcaption { display: flex; justify-content: space-between; gap: 16px; font: 11px/1.6 var(--sans); color: #4f6456; letter-spacing: .03em; border-top: 1px solid var(--line); padding-top: 12px; margin: 0 22px; }
+#static-lattice p { border-top: 1px solid var(--line); padding-top: 12px; font-size: 12px; }
+#crystal { color: var(--green); container-type: inline-size; }
+.crystal-heading, .crystal-controls { display: flex; align-items: center; justify-content: space-between; }
+.crystal-heading strong { font: 24px/1.2 var(--serif); letter-spacing: -.03em; color: var(--ink); }
+.crystal-heading p, .crystal-controls span { color: var(--muted); font-size: 12px; letter-spacing: .02em; }
+#crystal canvas { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y pinch-zoom;
+  background: radial-gradient(circle, #8ba69350 .8px, transparent 1px) center / 22px 22px;
+}
+#crystal canvas:active { cursor: grabbing; }
+#crystal :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+#crystal button { font: 13px var(--sans); color: inherit; cursor: pointer; background: transparent; border: 0; min-height: 44px; min-width: 44px; padding: 0; }
+#crystal button:hover { color: var(--ink); }
+#spin { display: grid; place-items: center; border-radius: 50%; }
+#spin:hover { background: var(--light); }
+#spin::before { content: ""; width: 4px; height: 13px; border-inline: 3px solid; }
+#spin.paused::before { width: 0; height: 0; border: 7px solid transparent; border-left: 11px solid currentColor; margin-left: 8px; }
+.crystal-controls { border-top: 1px solid var(--line); }
+.crystal-controls [role=group] { display: flex; gap: clamp(6px, 3cqw, 22px); }
+#crystal [aria-pressed=true] { font-weight: 600; box-shadow: inset 0 2px var(--green); }
+@container (max-width: 300px) {
+  .crystal-controls span { display: none; }
+  .crystal-heading strong { font-size: 20px; }
+}
+
 
 .affiliations { display: flex; align-items: center; gap: 58px; padding-block: 26px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .affiliations > p { font-size: 11px; line-height: 1.5; text-transform: uppercase; letter-spacing: .06em; flex-shrink: 0; }
@@ -164,8 +187,9 @@ nav a[aria-current] { color: var(--green); text-decoration: underline; text-unde
 .case-meta dt { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: #4f6456; margin-bottom: 4px; }
 .case-meta dd { font-size: 14px; margin: 0; line-height: 1.8; }
 .case-figure { border-block: 1px solid var(--line); padding-bottom: 16px; }
-.case-figure img { width: 100%; max-height: 480px; object-fit: contain; background: #edf2e9; }
-.case-figure figcaption { font-size: 12px; line-height: 1.7; margin-top: 13px; color: #4f6456; }
+.case-figure img { width: 100%; height: auto; background: #f0f5ed; }
+.case-figure figcaption a { color: var(--green); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.case-figure figcaption { display: flex; gap: 20px; justify-content: space-between; font-size: 13px; line-height: 1.7; margin-top: 13px; color: #4f6456; }
 .case-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; padding-block: 55px; }
 .case-highlight { align-self: start; background: var(--light); border-left: 2px solid #a2b69c; padding: 25px; }
 .case-highlight > p:last-child { font-family: var(--serif); font-size: 26px; line-height: 1.3; color: var(--ink); margin-top: 15px; }
@@ -212,8 +236,6 @@ nav a[aria-current] { color: var(--green); text-decoration: underline; text-unde
   .hero-statement { font-size: 31px; }
   .hero-intro { font-size: 15px; }
   .hero-figure { margin-right: -10px; }
-  .hero-figure figcaption { font-size: 11px; margin: 0 4px; display: block; line-height: 1.6; }
-  .hero-figure figcaption > span { display: block; }
   .actions { gap: 8px; }
   .button { font-size: 13px; padding-inline: 12px; gap: 12px; }
   .hero-social { font-size: 12px; }
@@ -267,8 +289,6 @@ nav a[aria-current] { color: var(--green); text-decoration: underline; text-unde
   .hero-social { font-size: 13px; margin-top: 21px; }
   .hero-figure { margin: 0; align-self: center; width: 100%; max-width: 380px; }
   .hero-figure img { max-height: 300px; object-fit: contain; }
-  .hero-figure figcaption { display: flex; margin: 0; font-size: 11px; }
-  .hero-figure figcaption > span:first-child { max-width: 180px; }
   .affiliations { padding-block: 20px; gap: 20px; }
   .affiliations > p { max-width: 120px; font-size: 11px; letter-spacing: 0; margin-top: 3px; }
   .affiliations ul { gap: 11px 16px; }
@@ -324,7 +344,7 @@ nav a[aria-current] { color: var(--green); text-decoration: underline; text-unde
   .case-subtitle { font-size: 17px; }
   .case-meta { display: block; margin-top: 22px; }
   .case-meta > div + div { margin-top: 14px; }
-  .case-figure img { min-height: 190px; }
+  .case-figure figcaption { flex-direction: column; gap: 6px; }
   .case-grid { display: block; padding-block: 30px; }
   .case-highlight { margin-bottom: 35px; padding: 22px; }
   .case-highlight > p:last-child { font-size: 26px; }

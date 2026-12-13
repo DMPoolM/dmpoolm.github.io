@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import re
 import struct
+from xml.etree import ElementTree
 
 ROOT=Path(__file__).resolve().parents[1]/'public'
 errors=[]
@@ -23,6 +24,10 @@ class Document(HTMLParser):
         if tag=='title': self.title=True
         if tag=='meta': self.meta[a.get('property',a.get('name',''))]=a.get('content','')
         if tag=='img' and 'alt' not in a: errors.append('Image without alt text')
+        if tag == 'source' and 'srcset' in a:
+            for candidate in a['srcset'].split(','):
+                if candidate.strip():
+                    self.links.append(candidate.split()[0])
         for name in ['href','src']:
             if name in a: self.links.append(a[name])
 
@@ -40,12 +45,23 @@ for file,doc in documents.items():
         path=unquote(parts.path)
         target=(ROOT/path.lstrip('/')) if path.startswith('/') else (file.parent/path if path else file)
         target=target.resolve()
-        if target.is_dir(): target=target/'index.html'
+        if target.is_dir():
+            if not path.startswith('/'):
+                errors.append(f'{file.relative_to(ROOT)} -> directory link in file preview: {link}')
+            target=target/'index.html'
         if not target.is_relative_to(ROOT.resolve()):
             errors.append(f'Link leaves public directory: {link}')
         elif not target.exists(): errors.append(f'{file.relative_to(ROOT)} -> missing {link}')
         elif parts.fragment and target in documents and unquote(parts.fragment) not in documents[target].ids:
             errors.append(f'{file.relative_to(ROOT)} -> missing anchor {link}')
+for svg in (ROOT / 'assets').glob('*-workflow*.svg'):
+    try:
+        figure = ElementTree.parse(svg).getroot()
+        if not figure.findtext('{*}title') or not figure.findtext('{*}desc'):
+            errors.append(f'Missing figure description: {svg.name}')
+    except ElementTree.ParseError as exc:
+        errors.append(f'Invalid figure {svg.name}: {exc}')
+
 pdf=ROOT/'assets'/'Fanze_Meng_Resume.pdf'
 if not pdf.exists() or pdf.read_bytes()[:5]!=b'%PDF-': errors.append('Missing or invalid resume PDF')
 png=ROOT/'assets'/'social-preview.png'
